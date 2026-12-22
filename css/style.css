@@ -287,6 +287,11 @@ footer a {
     color: white;
 }
 
+
+#catalog-list {
+    min-height: 900px;
+}
+
 /* Адаптация под небольшие ноутбуки */
 
 @media (max-width: 1024px) {
