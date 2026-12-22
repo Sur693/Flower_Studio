@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Studio — Цветочная мастерская</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="wrap">
+            <div class="nav">
+                <div class="brand">Flower Studio</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#prices">Цены</a></li>
+                    <li><a href="#cart">Корзина</a></li>
+                    <li><a href="#order">Заказать</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <main>
+
+        <!-- Главный экран -->
+        <section id="home" class="hero">
+            <div class="wrap">
+                <h1>Цветы для особенных моментов</h1>
+                <p>Создаем букеты с любовью и заботой о каждой детали.</p>
+                <a href="#catalog" class="btn">Посмотреть букеты</a>
+            </div>
+        </section>
+
+        <!-- Каталог -->
+        <section id="catalog">
+            <div class="wrap">
+                <h2>Наши букеты</h2>
+                <p>Выберите букет, который подойдет именно вам.</p>
+
+                <!-- Поиск и фильтрация -->
+                <div class="tools">
+                    <input type="text" id="search" placeholder="Поиск букета">
+                    <select id="category">
+                        <option value="all">Все категории</option>
+                        <option value="Розы">Розы</option>
+                        <option value="Тюльпаны">Тюльпаны</option>
+                        <option value="Пионы">Пионы</option>
+                        <option value="Сборные">Сборные букеты</option>
+                    </select>
+                </div>
+
+                <!-- Сообщение -->
+                <div id="banner" class="hidden"></div>
+
+                <!-- Карточки букетов -->
+                <div id="catalog-list" class="cards"></div>
+            </div>
+        </section>
+
+    <!-- Таблица с ценами -->
+    <section id="prices">
+        <div class="wrap">
+            <h2>Прайс-лист</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Название</th>
+                            <th>Категория</th>
+                            <th>Количество цветов</th>
+                            <th>Цена</th>
+                            <th>Наличие</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Розовые розы</td>
+                            <td>Розы</td>
+                            <td>15</td>
+                            <td>3500 ₽</td>
+                            <td>В наличии</td>
+                            <td><button class="buy-btn" data-title="Розовые розы">Купить</button></td>
+                        </tr>
+                        <tr>
+                            <td>Белые тюльпаны</td>
+                            <td>Тюльпаны</td>
+                            <td>25</td>
+                            <td>2800 ₽</td>
+                            <td>В наличии</td>
+                            <td><button class="buy-btn" data-title="Белые тюльпаны">Купить</button></td>
+                        </tr>
+                        <tr>
+                            <td>Розовые пионы</td>
+                            <td>Пионы</td>
+                            <td>9</td>
+                            <td>3000 ₽</td>
+                            <td>В наличии</td>
+                            <td><button class="buy-btn" data-title="Розовые пионы">Купить</button></td>
+                        </tr>
+                        <tr>
+                            <td>Нежное настроение</td>
+                            <td rowspan="3">Сборные</td>
+                            <td>21</td>
+                            <td>4000 ₽</td>
+                            <td>В наличии</td>
+                            <td><button class="buy-btn" data-title="Нежное настроение">Купить</button></td>
+                        </tr>
+                        <tr>
+                            <td>Полевые цветы</td>
+                            <td>25</td>
+                            <td>3200 ₽</td>
+                            <td>В наличии</td>
+                            <td><button class="buy-btn" data-title="Полевые цветы">Купить</button></td>
+                        </tr>
+                        <tr>
+                            <td>Авторский букет</td>
+                            <td>17</td>
+                            <td>4200 ₽</td>
+                            <td>В наличии</td>
+                            <td><button class="buy-btn" data-title="Авторский букет">Купить</button></td>
+                        </tr>
+                        <tr>
+                            <td>Открытка к букету</td>
+                            <td colspan="2">Дополнительно</td>
+                            <td>150 ₽</td>
+                            <td>В наличии</td>
+                            <td><button class="buy-btn" data-title="Открытка к букету">Купить</button></td>
+                        </tr>
+                        <tr>
+                            <td>Подарочная упаковка</td>
+                            <td colspan="2">Дополнительно</td>
+                            <td>200 ₽</td>
+                            <td>В наличии</td>
+                            <td><button class="buy-btn" data-title="Подарочная упаковка">Купить</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+        <!-- Корзина -->
+        <section id="cart">
+            <div class="wrap">
+                <h2>Корзина</h2>
+                <div id="cart-list"></div>
+                <p>Количество товаров: <span id="cart-count">0</span></p>
+                <p>Итого: <span id="cart-total">0</span> ₽</p>
+                <button id="clear-cart">Очистить корзину</button>
+            </div>
+        </section>
+
+        <!-- Форма заказа -->
+        <section id="order">
+            <div class="wrap">
+                <h2>Оформление заказа</h2>
+
+                <form id="order-form">
+        <label for="name">Ваше имя</label>
+        <input type="text" id="name" placeholder="Введите имя" required>
+
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+
+        <label for="delivery">Способ получения</label>
+        <select id="delivery" required>
+            <option value="">Выберите способ</option>
+            <option value="Доставка">Доставка</option>
+            <option value="Самовывоз">Самовывоз</option>
+        </select>
+
+        <p id="delivery-message"></p>
+
+        <label for="comment">Комментарий к заказу</label>
+        <textarea id="comment" placeholder="Ваши пожелания"></textarea>
+
+        <label class="agreement">
+            <input type="checkbox" id="agreement" required>Согласен на обработку данных</label>
+
+        <button type="submit">Оформить заказ</button>
+    </form>
+
+    <div id="order-message"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <p>Flower Studio — цветочная мастерская</p>
+        <p>Создаем букеты для ваших особенных моментов</p>
+    </footer>
+
+</body>
+</html>
